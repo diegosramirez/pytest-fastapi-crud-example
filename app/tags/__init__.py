@@ -1,0 +1,1 @@
+# Tags module for FastAPI application

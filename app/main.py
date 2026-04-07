@@ -1,4 +1,5 @@
 from app import models, user
+from app.tags import routes as tags
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.database import engine
@@ -21,6 +22,7 @@ app.add_middleware(
 
 
 app.include_router(user.router, tags=["Users"], prefix="/api/users")
+app.include_router(tags.router, tags=["Tags"], prefix="/api/tags")
 
 
 @app.get("/api/healthchecker")
